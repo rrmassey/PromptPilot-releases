@@ -41,7 +41,7 @@ jobs:
       - name: Bump version across project files
         env:
           VERSION: ${{ steps.extract.outputs.version }}
-        run: node scripts/ci/bump-version.mjs "$VERSION"
+        run: node scripts/ci/bump-version.mjs "$VERSION" --skip-notices
 
       - name: Commit version bumps back to private repo
         env:
